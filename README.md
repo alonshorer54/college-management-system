@@ -14,8 +14,8 @@ The project was developed in three iterations, each one refactoring the previous
 | Pattern | Class | Problem it solves |
 |---|---|---|
 | **Facade** | `CollegeFacade` | The UI had to know several subsystem classes (`College`, `LecturerFactory`, `DataManager`) and orchestrate multi-step flows itself. The facade exposes one entry point per use case and hides the subsystem. |
-| **Factory** | `LecturerFactory` | Centralises creation of the `Lecturer` hierarchy so callers never depend on concrete subclasses. |
-| **Strategy (Comparator)** | `LecturerNameComparator`, `LecturerSalaryComparator` | Lets the caller choose a sort criterion at runtime instead of hard-coding an ordering. |
+| **Factory Method** | `LecturerFactory` | The UI built the concrete `Lecturer` subclass itself with a switch, so it was coupled to the whole hierarchy. Creation now lives in one place, and adding a new degree type means changing only the factory. |
+| **Singleton** | `DataManager` | Several parts of the program could create separate instances reading and writing the same file. Now a single instance, reached through `getInstance()`, is the one point of control over persistence. |
 
 ## Object-oriented design
 
@@ -24,6 +24,8 @@ The project was developed in three iterations, each one refactoring the previous
 - **Interface** — `Publishable` marks the academic ranks that are allowed to publish articles, so the
   "can publish" capability is decoupled from the class hierarchy.
 - **Enum** — `DegreeLvl` (`BACHELOR`, `MASTER`, `PHD`, `PROFESSOR`) drives the eligibility rules.
+- **Comparators** — `LecturerNameComparator` and `LecturerSalaryComparator` implement `Comparator<Lecturer>`,
+  so the sort criterion is chosen by the caller at runtime instead of being hard-coded into the model.
 - **Collections & iterators** — the domain model was refactored from `List` to `Set` (`HashSet`) to make
   duplicate entries structurally impossible, with matching `equals` / `hashCode` implementations on every
   entity. All traversal goes through explicit `Iterator`s.
