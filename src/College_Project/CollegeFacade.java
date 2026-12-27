@@ -3,7 +3,7 @@ package College_Project;
 import java.util.Comparator;
 
 /*
- * Design Pattern: Facade (HW3).
+ * Design Pattern: Facade.
  * Problem solved: the UI had to know several subsystem classes (College,
  * LecturerFactory, DataManager) and to run multi-step flows by itself, for
  * example: creating a lecturer with the factory and then registering it, or

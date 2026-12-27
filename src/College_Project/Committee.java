@@ -58,8 +58,14 @@ public class Committee implements Serializable {
         }
     }
 
-    public void removeLecturer(Lecturer l) {
-        lecturers.remove(l);
+    public void removeLecturer(Lecturer l) throws Exception {
+        if (!lecturers.remove(l)) {
+            throw new Exception("There is no such lecturer in this committee");
+        }
+    }
+
+    void rehashLecturers() {
+        lecturers = new HashSet<>(lecturers);
     }
 
     public int getAmountOfLecturers() {

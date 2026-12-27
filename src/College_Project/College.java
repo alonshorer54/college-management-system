@@ -1,5 +1,7 @@
 package College_Project;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.Serializable;
 import java.util.*;
 
@@ -81,6 +83,11 @@ public class College implements Serializable {
 
         if (c != null && l != null) {
             c.setChairman(l);
+            // A chairman is not also a regular member
+            if (c.getLecturers().contains(l)) {
+                c.removeLecturer(l);
+                l.removeCommittee(c);
+            }
         } else {
             throw new Exception("Committee or lecturer not found");
         }
@@ -92,8 +99,9 @@ public class College implements Serializable {
 
         if (c != null && l != null) {
             c.removeLecturer(l);
+            l.removeCommittee(c);
         } else {
-            throw new Exception("There is no such lecturer in this committee");
+            throw new Exception("Lecturer or committee not found");
         }
     }
 
@@ -271,6 +279,23 @@ public class College implements Serializable {
         int articleDiff = Integer.compare(c1.getAmountOfArticlesInTheCommittee(), c2.getAmountOfArticlesInTheCommittee());
         return articleDiff == 0 ? "they have the same amount of articles" :
                 articleDiff > 0 ? first + " has more articles" : second + " has more articles";
+    }
+
+    // ======================== Serialization ========================
+
+    /*
+     * Lecturers and committees reference each other, so while the file is being read an
+     * object can be put into a HashSet before its own name is loaded, under the wrong hash.
+     * Rebuilding the sets once everything is loaded makes contains() and remove() work again.
+     */
+    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
+        for (Lecturer l : lecturers) {
+            l.rehashCommittees();
+        }
+        for (Committee c : committees) {
+            c.rehashLecturers();
+        }
     }
 
     // ======================== Equals & HashCode ========================

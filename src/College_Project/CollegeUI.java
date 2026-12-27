@@ -16,8 +16,7 @@ public class CollegeUI {
         int choice = -1;
         while (choice != 0) {
             printMenu();
-            choice = scan.nextInt();
-            scan.nextLine();
+            choice = readInt();
             handleChoice(choice);
         }
     }
@@ -39,6 +38,26 @@ public class CollegeUI {
         System.out.println("13 - Compare between 2 committees");
         System.out.println("14 - Copy committee");
         System.out.println("15 - Print all lecturers sorted by criteria");
+    }
+
+    private int readInt() {
+        while (true) {
+            try {
+                return Integer.parseInt(scan.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.print("Please enter a whole number: ");
+            }
+        }
+    }
+
+    private DegreeLvl readDegreeLvl() {
+        while (true) {
+            try {
+                return DegreeLvl.valueOf(scan.nextLine().trim().toUpperCase());
+            } catch (IllegalArgumentException e) {
+                System.out.print("Please enter BACHELOR, MASTER, PHD or PROFESSOR: ");
+            }
+        }
     }
 
     private void handleChoice(int choice) {
@@ -98,22 +117,19 @@ public class CollegeUI {
 
     private void handleAddLecturer() {
         System.out.print("Enter lecturer ID: ");
-        int id = scan.nextInt();
-        scan.nextLine();
+        int id = readInt();
 
         System.out.print("Enter lecturer name: ");
         String name = scan.nextLine();
 
         System.out.print("Enter degree level (BACHELOR, MASTER, PHD, PROFESSOR): ");
-        String degreeLevelStr = scan.nextLine().toUpperCase();
-        DegreeLvl lvl = DegreeLvl.valueOf(degreeLevelStr);
+        DegreeLvl lvl = readDegreeLvl();
 
         System.out.print("Enter degree name: ");
         String degreeName = scan.nextLine();
 
         System.out.print("Enter salary: ");
-        int salary = scan.nextInt();
-        scan.nextLine();
+        int salary = readInt();
 
         while (true) {
             try {
@@ -132,8 +148,7 @@ public class CollegeUI {
                         System.out.println("do you wish to add articles?");
                         System.out.println("0 - No");
                         System.out.println("1 - Yes");
-                        addMoreArticles = scan.nextInt();
-                        scan.nextLine();
+                        addMoreArticles = readInt();
                         if (addMoreArticles != 0) {
                             System.out.print("Enter the name of the article: ");
                             String article = scan.nextLine();
@@ -159,12 +174,10 @@ public class CollegeUI {
         System.out.println("what is the name of the chairman?");
         String chairman = scan.nextLine();
         System.out.println("what is the type of degree the lecturer should have, number between 1 - 4 include?");
-        int number = scan.nextInt();
-        scan.nextLine();
+        int number = readInt();
         while (number < 1 || number > 4) {
             System.out.println("what is the type of degree the lecturer should have, number between 1 - 4 include?");
-            number = scan.nextInt();
-            scan.nextLine();
+            number = readInt();
         }
         DegreeLvl degree;
         switch (number) {
@@ -235,8 +248,7 @@ public class CollegeUI {
         System.out.println("what is the name of the Department?");
         String departmentName = scan.nextLine();
         System.out.println("what is the number of students in the department?");
-        int numberOfStudents = scan.nextInt();
-        scan.nextLine();
+        int numberOfStudents = readInt();
         while (true) {
             try {
                 facade.addDepartment(departmentName, numberOfStudents);
@@ -296,8 +308,7 @@ public class CollegeUI {
         String c2 = scan.nextLine();
         System.out.println("1 - compare by number of staff");
         System.out.println("2 - compare by number of articles who written by committee members");
-        int compareCommitteeBy = scan.nextInt();
-        scan.nextLine();
+        int compareCommitteeBy = readInt();
         System.out.println(facade.compareCommittees(c1, c2, compareCommitteeBy));
     }
 
@@ -316,8 +327,7 @@ public class CollegeUI {
         System.out.println("Choose sorting criteria for lecturers:");
         System.out.println("1 - By Name");
         System.out.println("2 - By Salary");
-        int sortChoice = scan.nextInt();
-        scan.nextLine();
+        int sortChoice = readInt();
 
         if (sortChoice == 1) {
             System.out.println(facade.getSortedLecturers(new LecturerNameComparator()));

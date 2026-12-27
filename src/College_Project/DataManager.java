@@ -3,7 +3,7 @@ package College_Project;
 import java.io.*;
 
 /*
- * Design Pattern: Singleton (HW3).
+ * Design Pattern: Singleton.
  * Problem solved: several parts of the program could create separate DataManager
  * instances that read/write the same file, with no single point of control over
  * persistence. Now there is exactly one instance, accessed globally through

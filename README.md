@@ -1,7 +1,7 @@
 # College Management System
 
 A console-based college management system written in **Java**, built as the capstone assignment for the
-Object-Oriented Design course (Afeka Tel Aviv Academic College of Engineering).
+Object-Oriented Design course (10119, Afeka Tel Aviv Academic College of Engineering).
 
 The system manages the organisational and academic structure of a college — lecturers, departments and
 academic committees — while enforcing real domain rules such as degree-based eligibility for committee
@@ -20,15 +20,14 @@ The project was developed in three iterations, each one refactoring the previous
 ## Object-oriented design
 
 - **Inheritance hierarchy** — `Lecturer` as the abstract base, specialised by `RegularLecturer`, `Doctor`
-  and `Professor`, each with its own salary calculation and publication rules.
+  and `Professor`. Doctors and professors also keep a list of published articles.
 - **Interface** — `Publishable` marks the academic ranks that are allowed to publish articles, so the
   "can publish" capability is decoupled from the class hierarchy.
 - **Enum** — `DegreeLvl` (`BACHELOR`, `MASTER`, `PHD`, `PROFESSOR`) drives the eligibility rules.
 - **Comparators** — `LecturerNameComparator` and `LecturerSalaryComparator` implement `Comparator<Lecturer>`,
   so the sort criterion is chosen by the caller at runtime instead of being hard-coded into the model.
-- **Collections & iterators** — the domain model was refactored from `List` to `Set` (`HashSet`) to make
-  duplicate entries structurally impossible, with matching `equals` / `hashCode` implementations on every
-  entity. All traversal goes through explicit `Iterator`s.
+- **Collections** — the domain model was refactored from `List` to `Set` (`HashSet`) to prevent duplicate
+  entries, with matching `equals` / `hashCode` implementations on every entity.
 - **Separation of concerns** — `CollegeUI` handles interaction, `CollegeFacade` handles orchestration,
   `College` holds the domain model, and `DataManager` handles persistence.
 
@@ -36,7 +35,7 @@ The project was developed in three iterations, each one refactoring the previous
 
 State is saved to `data.ser` via Java **serialization**. On startup the system loads the file if it
 exists, otherwise it prompts for a new college name. Saving is wired to a **shutdown hook**, so data is
-written even if the process exits unexpectedly.
+also written when the program is stopped with Ctrl+C.
 
 ## Features
 
@@ -65,6 +64,18 @@ java -cp out College_Project.Main
 
 The system starts an interactive menu. Choosing `0` (Exit) saves all data back to `data.ser`.
 
+Printing the lecturers sorted by salary:
+
+```
+Choose sorting criteria for lecturers:
+1 - By Name
+2 - By Salary
+2
+Prof. Amir Katz = lecturerID=3, lvl_degree=PROFESSOR, degree_name='Software Engineering', salary=41000, department=null, committees=, articles=[], ProfessorshipInstitution=Technion
+Dana Levi = lecturerID=1, lvl_degree=BACHELOR, degree_name='Computer Science', salary=12000, department=null, committees=
+Noam Bar = lecturerID=2, lvl_degree=MASTER, degree_name='Software Engineering', salary=12000, department=null, committees=
+```
+
 ## Project structure
 
 ```
@@ -86,8 +97,3 @@ src/College_Project/
 ├── LecturerNameComparator.java
 └── LecturerSalaryComparator.java
 ```
-
-## Context
-
-Course: Object-Oriented Design (10119), B.Sc. Software Engineering, Afeka Tel Aviv Academic College of
-Engineering.

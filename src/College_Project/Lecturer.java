@@ -80,6 +80,14 @@ public abstract class Lecturer implements Serializable {
         }
     }
 
+    public void removeCommittee(Committee c) {
+        committees.remove(c);
+    }
+
+    void rehashCommittees() {
+        committees = new HashSet<>(committees);
+    }
+
 
     @Override
     public String toString() {

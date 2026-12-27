@@ -1,7 +1,7 @@
 package College_Project;
 
 /*
- * Design Pattern: Factory Method (HW3).
+ * Design Pattern: Factory Method.
  * Problem solved: CollegeUI used to build the concrete Lecturer subclass itself
  * with a switch-case, so the UI was coupled to the whole hierarchy and had to change
  * for every new degree type. Now the creation logic lives in one place, the UI only
