@@ -14,7 +14,7 @@ The project was developed in three iterations, each one refactoring the previous
 | Pattern | Class | Problem it solves |
 |---|---|---|
 | **Facade** | `CollegeFacade` | The UI had to know several subsystem classes (`College`, `LecturerFactory`, `DataManager`) and orchestrate multi-step flows itself. The facade exposes one entry point per use case and hides the subsystem. |
-| **Factory Method** | `LecturerFactory` | The UI built the concrete `Lecturer` subclass itself with a switch, so it was coupled to the whole hierarchy. Creation now lives in one place, and adding a new degree type means changing only the factory. |
+| **Factory Method** | `LecturerFactory` | The UI built the concrete `Lecturer` subclass itself with a switch, so it was coupled to the whole hierarchy. Creation of every lecturer type now lives in one place, and the UI no longer builds the objects itself. |
 | **Singleton** | `DataManager` | Several parts of the program could create separate instances reading and writing the same file. Now a single instance, reached through `getInstance()`, is the one point of control over persistence. |
 
 ## Object-oriented design
